@@ -1,0 +1,61 @@
+{
+	"meta": {
+		"generatedAt": "2025-10-23T00:20:22.869Z",
+		"tasksAnalyzed": 6,
+		"totalTasks": 6,
+		"analysisCount": 6,
+		"thresholdScore": 5,
+		"projectName": "Taskmaster",
+		"usedResearch": false
+	},
+	"complexityAnalysis": [
+		{
+			"taskId": 1,
+			"taskTitle": "项目基础架构搭建",
+			"complexityScore": 4,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "将项目设置任务扩展为子任务：1. 初始化 npm 项目并配置 package.json，2. 安装和配置 Express 服务器，3. 设置 EJS 模板引擎，4. 配置 MongoDB 连接，5. 创建目录结构和基础文件。",
+			"reasoning": "标准的 Express 设置，包含多个配置和依赖项，但文档齐全且为常规操作。"
+		},
+		{
+			"taskId": 2,
+			"taskTitle": "数据库模型设计",
+			"complexityScore": 3,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "将数据库模型设计任务扩展为子任务：1. 定义包含所有字段的注册（Registration）模式，2. 实现 MongoDB 连接配置，3. 注册模型并测试基本的 CRUD 操作。",
+			"reasoning": "直接的 MongoDB 模式定义，字段清晰，操作基础。"
+		},
+		{
+			"taskId": 3,
+			"taskTitle": "用户界面开发",
+			"complexityScore": 5,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "将用户界面开发任务扩展为子任务：1. 创建 EJS 模板（index, success, error），2. 实现表单字段和样式，3. 添加响应式 CSS 设计，4. 开发前端 JavaScript 验证。",
+			"reasoning": "涉及多个模板创建、样式和前端逻辑，但没有复杂的交互。"
+		},
+		{
+			"taskId": 4,
+			"taskTitle": "表单验证和后端处理",
+			"complexityScore": 6,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "将表单验证任务扩展为子任务：1. 创建用于表单提交的 POST 路由，2. 实现每个字段的服务器端验证，3. 添加安全中间件（防止 SQL 注入/XSS），4. 将数据保存到数据库，5. 处理支付方式路由。",
+			"reasoning": "需要稳健的验证、安全措施以及与现有组件的集成。"
+		},
+		{
+			"taskId": 5,
+			"taskTitle": "ZPAY支付接口集成",
+			"complexityScore": 8,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "将 ZPAY 集成任务扩展为子任务：1. 配置 ZPAY 参数（URL, PID, KEY），2. 实现支付订单生成，3. 集成 ZPAY API 调用以创建支付，4. 处理支付回调，5. 在数据库中更新支付状态，6. 实现支付状态查询支持。",
+			"reasoning": "由于涉及外部 API 集成、回调处理和状态管理，复杂度较高。"
+		},
+		{
+			"taskId": 6,
+			"taskTitle": "系统测试和部署准备",
+			"complexityScore": 7,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "将测试和部署任务扩展为子任务：1. 执行端到端功能测试，2. 进行性能和安全测试，3. 配置生产环境变量，4. 优化数据库和静态资源，5. 创建部署脚本和文档。",
+			"reasoning": "跨多个组件和生产配置的全面测试，但流程化。"
+		}
+	]
+}

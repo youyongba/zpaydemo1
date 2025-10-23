@@ -1,0 +1,312 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "项目基础架构搭建",
+        "description": "创建Express项目结构，配置基础依赖和开发环境",
+        "details": "初始化npm项目，安装express、ejs、mongoose、body-parser等依赖。创建基础项目结构：\n- app.js (主入口文件)\n- views/ (EJS模板目录)\n- public/ (静态资源目录)\n- routes/ (路由文件)\n- models/ (MongoDB模型)\n- config/ (配置文件)\n\n配置Express服务器，设置EJS模板引擎，连接MongoDB数据库",
+        "testStrategy": "验证Express服务器正常启动，EJS模板渲染正确，MongoDB连接成功",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 2,
+        "title": "数据库模型设计",
+        "description": "设计并实现报名信息的数据模型和数据库结构",
+        "details": "创建Registration模型，包含字段：\n- name: String (姓名)\n- contact: String (联系方式)\n- activity: String (活动选择)\n- paymentMethod: String (支付方式: online/offline)\n- paymentStatus: String (支付状态: pending/paid/failed)\n- paymentId: String (支付订单ID)\n- createdAt: Date\n- updatedAt: Date\n\n实现MongoDB连接配置和模型注册",
+        "testStrategy": "测试数据库连接，验证模型CRUD操作，确保数据正确存储和检索",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "用户界面开发",
+        "description": "创建报名表单页面和基础用户界面",
+        "details": "开发EJS模板页面：\n- index.ejs (首页/报名表单)\n- success.ejs (报名成功页面)\n- error.ejs (错误页面)\n\n表单包含字段：姓名、联系方式、活动选择下拉框、支付方式选择\n添加CSS样式美化界面，实现响应式设计\n创建前端JavaScript验证逻辑",
+        "testStrategy": "测试表单渲染，验证前端输入验证功能，检查响应式布局",
+        "priority": "medium",
+        "dependencies": [
+          1,
+          2
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "创建 EJS 模板",
+            "description": "开发 index.ejs、success.ejs 和 error.ejs 模板，包含基本结构和动态内容的占位符。",
+            "dependencies": [],
+            "details": "为主页面创建 EJS 模板：index.ejs (首页/报名表单)、success.ejs (成功页面)、error.ejs (错误页面)。确保它们包含基本的 HTML 结构和用于动态渲染的 EJS 语法。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "实现表单字段和样式",
+            "description": "添加表单字段（姓名、联系方式、活动下拉菜单、支付方式选择）并应用 CSS 样式以增强视觉外观。",
+            "dependencies": [
+              1
+            ],
+            "details": "将表单字段集成到 index.ejs 中：姓名输入、联系方式输入、活动选择下拉菜单、支付方式选项。应用初始 CSS 样式以实现布局、颜色、字体和基本美学。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "添加响应式 CSS 设计",
+            "description": "实现响应式 CSS，以确保界面适应不同的屏幕尺寸和设备。",
+            "dependencies": [
+              2
+            ],
+            "details": "使用媒体查询和灵活的布局增强 CSS，使表单和页面具有响应性。在各种屏幕尺寸上进行测试，以确保在手机、平板电脑和台式机上的可用性。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "开发前端 JavaScript 验证",
+            "description": "创建 JavaScript 逻辑以在提交前在客户端验证表单输入。",
+            "dependencies": [
+              2
+            ],
+            "details": "编写 JavaScript 函数来验证表单字段（例如，检查空字段、有效的联系格式、选定的选项）。为错误提供用户反馈，并在验证失败时阻止表单提交。",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "表单验证和后端处理",
+        "description": "实现服务器端表单验证和报名信息处理逻辑",
+        "details": "创建POST路由处理表单提交：\n- 验证姓名不为空且格式正确\n- 验证联系方式有效性\n- 验证活动选择有效性\n- 保存报名信息到数据库\n- 根据支付方式跳转到相应页面\n\n实现输入验证中间件，防止SQL注入和XSS攻击",
+        "testStrategy": "测试各种输入场景的验证逻辑，验证数据正确存储，测试错误处理",
+        "priority": "high",
+        "dependencies": [
+          2,
+          3
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "创建用于表单提交的 POST 路由",
+            "description": "在 Express 中实现一个 POST 路由来处理表单提交，包括解析请求体和初始请求处理。",
+            "dependencies": [],
+            "details": "在 routes 目录中设置路由，使用 body-parser 中间件解析表单数据，并为表单提交定义端点。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "实现每个字段的服务器端验证",
+            "description": "为每个表单字段（姓名、联系方式、活动）添加验证逻辑，以在处理前确保数据的完整性和正确性。",
+            "dependencies": [
+              1
+            ],
+            "details": "验证姓名不为空且格式正确，验证联系信息（例如，电子邮件或电话），并确保活动选择是有效的。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "添加安全中间件以防止 SQL 注入和 XSS",
+            "description": "集成中间件以清理输入数据并防范常见的安全漏洞，如 SQL 注入和跨站脚本（XSS）。",
+            "dependencies": [
+              1
+            ],
+            "details": "使用 express-validator 等库或自定义中间件在处理或存储之前对用户输入进行清理和转义。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "将验证后的数据保存到数据库",
+            "description": "使用 Registration 模型将经过验证的表单数据持久化到 MongoDB 数据库中。",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "使用 mongoose 模型创建并保存一个新的注册文档，其中包含字段：姓名、联系方式、活动、支付方式等。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "处理支付方式路由",
+            "description": "根据所选的支付方式，适当地重定向或处理请求，例如与 ZPAY 集成以进行在线支付或处理离线支付确认。",
+            "dependencies": [
+              4
+            ],
+            "details": "检查 paymentMethod 字段；如果是在线支付，则与 ZPAY API 集成以创建支付订单；如果是离线支付，则相应地确认和更新支付状态。",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "ZPAY支付接口集成",
+        "description": "集成ZPAY支付接口实现在线支付功能",
+        "details": "配置ZPAY支付参数：\n- 接口地址: https://zpayz.cn/\n- PID: 20220726190052\n- KEY: BeyK9E9O7n1bwdWj0WCzWpwhmZJPjc2u\n\n实现支付创建接口：\n- 生成支付订单\n- 调用ZPAY创建支付\n- 处理支付回调\n- 更新支付状态\n\n设置支付金额为0.01元，支持支付状态查询",
+        "testStrategy": "测试支付订单创建，模拟支付回调，验证支付状态更新",
+        "priority": "high",
+        "dependencies": [
+          2,
+          4
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "配置 ZPAY 参数",
+            "description": "在项目的配置文件中设置 ZPAY 配置参数，包括 URL、PID 和 KEY。",
+            "dependencies": [],
+            "details": "安全地存储 ZPAY 参数：URL: https://zpayz.cn/, PID: 20220726190052, KEY: BeyK9E9O7n1bwdWj0WCzWpwhmZJPjc2u。确保这些参数可用于 API 调用。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "实现支付订单生成",
+            "description": "创建功能以生成具有 ZPAY 集成所需详细信息的唯一支付订单。",
+            "dependencies": [
+              1
+            ],
+            "details": "生成订单 ID，将金额设置为 0.01 元，并包含所需的元数据。确保订单数据临时存储以供 API 使用。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "集成 ZPAY API 以创建支付",
+            "description": "使用生成的订单详细信息和配置的参数调用 ZPAY API 来创建支付。",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "实现到 ZPAY 端点的 API 请求，处理请求/响应，并管理错误。使用安全通信（例如 HTTPS）。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "处理支付回调",
+            "description": "设置一个端点来接收和处理来自 ZPAY 的支付回调通知。",
+            "dependencies": [
+              3
+            ],
+            "details": "创建一个回调路由来验证 ZPAY 签名，解析回调数据，并触发状态更新。确保防止伪造请求的安全性。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "更新数据库中的支付状态",
+            "description": "根据回调信息修改数据库以反映支付状态。",
+            "dependencies": [
+              4
+            ],
+            "details": "根据 ZPAY 响应将 Registration 模型中的 paymentStatus 字段更新为“已支付”、“失败”或其他状态。确保数据一致性。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "实现支付状态查询支持",
+            "description": "添加功能以查询和显示订单的当前支付状态。",
+            "dependencies": [
+              5
+            ],
+            "details": "创建 API 或 UI 元素，以使用订单 ID 或其他标识符获取和显示支付状态。支持实时状态检查。",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "系统测试和部署准备",
+        "description": "进行端到端测试并准备生产环境部署",
+        "details": "进行完整的系统测试：\n- 用户报名流程测试\n- 支付流程测试\n- 错误场景测试\n- 性能测试\n\n配置生产环境：\n- 环境变量配置\n- 数据库连接优化\n- 静态资源压缩\n- 错误日志记录\n\n创建部署脚本和文档",
+        "testStrategy": "端到端测试所有功能，性能测试，安全扫描，部署验证",
+        "priority": "medium",
+        "dependencies": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "执行端到端功能测试",
+            "description": "进行完整的端到端功能测试，包括用户报名流程、支付流程和错误场景测试，确保所有功能正常工作。",
+            "dependencies": [],
+            "details": "测试用户报名表单提交、支付创建、支付回调处理、成功/错误页面显示，验证数据正确存储和流程完整性。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "进行性能和安全测试",
+            "description": "执行性能测试和安全扫描，评估系统在高负载下的表现并检查潜在安全漏洞。",
+            "dependencies": [
+              1
+            ],
+            "details": "使用工具进行压力测试、负载测试，扫描代码和配置以识别安全风险，如SQL注入、XSS等。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "配置生产环境变量",
+            "description": "设置生产环境所需的环境变量，确保应用在生产模式下正确运行。",
+            "dependencies": [],
+            "details": "配置数据库连接字符串、ZPAY支付PID和KEY、日志级别、错误处理设置等敏感和运行时配置。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "优化数据库和静态资源",
+            "description": "优化数据库连接和查询性能，压缩和优化静态资源以提高加载速度。",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "调整MongoDB连接池设置，添加索引，压缩CSS/JS/images，设置缓存策略，减少资源加载时间。",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "创建部署脚本和文档",
+            "description": "编写自动化部署脚本和部署文档，简化生产环境的部署和维护过程。",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "创建Shell或Node.js脚本用于环境设置、依赖安装、服务启动；编写文档说明部署步骤、环境要求、故障处理。",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-10-23T00:19:08.692Z",
+      "updated": "2025-10-23T01:52:32.364Z",
+      "description": "Tasks for master context"
+    }
+  }
+}
