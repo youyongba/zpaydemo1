@@ -18,10 +18,12 @@ const RegistrationSchema = new mongoose.Schema({
         type: String,
         default: 'pending'
     },
-    createdAt: {
-        type: Date,
-        default: Date.now
+    out_trade_no: {
+        type: String
+    },
+    money: {
+        type: Number
     }
-});
+}, { timestamps: true });
 
 module.exports = mongoose.model('Registration', RegistrationSchema);

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1, h2 { color: #333; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    .total { font-weight: bold; font-size: 1.2em; text-align: right; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1><%= title %></h1>
+
+  <h2>收款列表</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>姓名</th>
+        <th>联系方式</th>
+        <th>活动</th>
+        <th>支付时间</th>
+        <th>金额</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% payments.forEach(function(payment) { %>
+        <tr>
+          <td><%= payment.name %></td>
+          <td><%= payment.contact %></td>
+          <td><%= {
+            'activity1': '狼人杀',
+            'activity2': '游泳',
+            'activity3': '爬山'
+          }[payment.activity] || payment.activity %></td>
+          <td><%= (payment.updatedAt || payment.createdAt).toLocaleString() %></td>
+          <td>0.01</td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+
+  <div class="total">
+    总金额: <%= totalAmount %> 元
+  </div>
+
+  <a href="/">返回首页</a>
+</body>
+</html>

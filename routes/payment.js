@@ -29,11 +29,11 @@ router.post('/pay/:id', async (req, res) => {
             pid: process.env.ZPAY_PID,
             type: 'alipay',
             out_trade_no: registration._id.toString(),
-            notify_url: `https://00daaf40a1de.ngrok-free.app/payment/notify`,
-            return_url: `https://00daaf40a1de.ngrok-free.app/payment/return`,
+            notify_url: `https://b83589b2a3f7.ngrok-free.app/payment/notify`,
+            return_url: `https://b83589b2a3f7.ngrok-free.app/payment/return`,
             name: `Activity Registration - ${registration.name}`,
             money: '0.01',
-            sitename: '活动报名系统'
+            sitename: '社交活动在线报名系统'
         };
 
         const sortedParams = Object.keys(params).sort().reduce(
@@ -88,7 +88,11 @@ router.post('/payment/notify', async (req, res) => {
         const calculatedSign = crypto.createHash('md5').update(signStr).digest('hex');
 
         if (calculatedSign === sign && params.trade_status === 'TRADE_SUCCESS') {
-            await Registration.findByIdAndUpdate(params.out_trade_no, { paymentStatus: 'completed' });
+            await Registration.findByIdAndUpdate(params.out_trade_no, { 
+                paymentStatus: 'completed',
+                out_trade_no: params.out_trade_no,
+                money: params.money
+            });
             res.send('success');
         } else {
             res.send('fail');
@@ -99,7 +103,7 @@ router.post('/payment/notify', async (req, res) => {
     }
 });
 
-router.get('/payment/return', async (req, res) => {
+router.get('/return', async (req, res) => {
     try {
         const params = req.query;
         const sign = params.sign;
@@ -125,7 +129,11 @@ router.get('/payment/return', async (req, res) => {
         const calculatedSign = crypto.createHash('md5').update(signStr).digest('hex');
 
         if (calculatedSign === sign && params.trade_status === 'TRADE_SUCCESS') {
-            await Registration.findByIdAndUpdate(params.out_trade_no, { paymentStatus: 'completed' });
+            await Registration.findByIdAndUpdate(params.out_trade_no, { 
+                paymentStatus: 'completed',
+                out_trade_no: params.out_trade_no,
+                money: params.money
+            });
             res.render('success', { message: '支付成功！' });
         } else {
             res.render('error', { message: '支付验证失败，请联系管理员。' });

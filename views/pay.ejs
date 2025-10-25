@@ -18,9 +18,13 @@
                     <div class="card-body">
                         <p><strong>姓名:</strong> <%= registration.name %></p>
                         <p><strong>联系方式:</strong> <%= registration.contact %></p>
-                        <p><strong>活动:</strong> <%= registration.activity %></p>
+                        <p><strong>活动:</strong> <%= {
+                            'activity1': '狼人杀',
+                            'activity2': '游泳',
+                            'activity3': '爬山'
+                        }[registration.activity] || registration.activity %></p>
                         <p><strong>报名费:</strong> 0.01元</p>
-                        <form action="/pay/<%= registration._id %>" method="POST">
+                        <form action="/payment/pay/<%= registration._id %>" method="POST">
                             <div class="d-grid">
                                 <button type="submit" class="btn btn-primary">确认并支付</button>
                             </div>

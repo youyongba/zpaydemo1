@@ -3,7 +3,8 @@ const express = require('express');
 const router = express.Router();
 const Registration = require('../models/Registration');
 
-router.post('/register', async (req, res) => {
+// This route handles the registration form submission
+router.post('/', async (req, res) => {
     try {
         const { name, contact, activity } = req.body;
 
@@ -18,7 +19,7 @@ router.post('/register', async (req, res) => {
             activity
         });
         const savedRegistration = await newRegistration.save();
-        res.redirect(`/pay/${savedRegistration._id}`);
+        res.redirect(`/payment/pay/${savedRegistration._id}`);
     } catch (err) {
         console.error(err);
         res.render('error', { message: '服务器内部错误，请稍后再试。' });

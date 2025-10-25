@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1, h2 { color: #333; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    .status-completed { color: green; }
+    .status-pending { color: orange; }
+  </style>
+</head>
+<body>
+  <h1><%= title %></h1>
+
+  <% const activityMapping = {
+    'activity1': '狼人杀',
+    'activity2': '游泳',
+    'activity3': '爬山'
+  }; %>
+
+  <% Object.keys(groupedPaid).forEach(function(activity) { %>
+    <% if (groupedPaid[activity].length > 0) { %>
+      <h2><%= activityMapping[activity] || activity %> - 报名成功 (已支付)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>姓名</th>
+            <th>联系方式</th>
+            <th>报名时间</th>
+            <th>支付状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% groupedPaid[activity].forEach(function(reg) { %>
+            <tr>
+              <td><%= reg.name %></td>
+              <td><%= reg.contact %></td>
+              <td><%= reg.createdAt.toLocaleString() %></td>
+              <td class="status-completed">已支付</td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  <% }); %>
+
+  <% Object.keys(groupedUnpaid).forEach(function(activity) { %>
+    <% if (groupedUnpaid[activity].length > 0) { %>
+      <h2><%= activityMapping[activity] || activity %> - 未支付</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>姓名</th>
+            <th>联系方式</th>
+            <th>报名时间</th>
+            <th>支付状态</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% groupedUnpaid[activity].forEach(function(reg) { %>
+            <tr>
+              <td><%= reg.name %></td>
+              <td><%= reg.contact %></td>
+              <td><%= reg.createdAt.toLocaleString() %></td>
+              <td class="status-pending">未支付</td>
+              <td><a href="/payment/pay/<%= reg._id %>">去支付</a></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  <% }); %>
+
+  <a href="/">返回首页</a>
+</body>
+</html>

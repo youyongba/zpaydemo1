@@ -37,14 +37,15 @@ mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopol
     .catch(err => console.log(err));
 
 // Routes
-const registerRoute = require('./routes/register');
-const paymentRoute = require('./routes/payment');
-app.use('/', registerRoute);
-app.use('/', paymentRoute);
+const indexRouter = require('./routes/index');
+const registerRouter = require('./routes/register');
+const paymentRouter = require('./routes/payment');
 
-app.get('/', (req, res) => {
-    res.render('index');
-});
+app.use('/', indexRouter);
+app.use('/register', registerRouter);
+app.use('/payment', paymentRouter);
+
+
 
 const PORT = process.env.PORT || 3000;
 
